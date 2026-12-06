@@ -1,0 +1,7 @@
+C:\Users\dkxce\source\repos3\max-user-bot\python\dist\ConsoleAsService.exe.config
+C:\Users\dkxce\source\repos3\max-user-bot\python\dist\ConsoleAsService.exe
+C:\Users\dkxce\source\repos3\max-user-bot\python\dist\ConsoleAsService.pdb
+C:\Users\dkxce\source\repos3\max-user-bot\ConsoleAsService\obj\Debug\ConsoleAsService.csproj.AssemblyReference.cache
+C:\Users\dkxce\source\repos3\max-user-bot\ConsoleAsService\obj\Debug\ConsoleAsService.csproj.CoreCompileInputs.cache
+C:\Users\dkxce\source\repos3\max-user-bot\ConsoleAsService\obj\Debug\ConsoleAsService.exe
+C:\Users\dkxce\source\repos3\max-user-bot\ConsoleAsService\obj\Debug\ConsoleAsService.pdb
