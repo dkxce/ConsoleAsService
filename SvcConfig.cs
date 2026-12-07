@@ -51,7 +51,7 @@ namespace ConsoleAsService
         public string ConfigName { get; set; }
         public string SystemName { get; set; }
         public string DisplayName { get; set; }
-        public string Decription { get; set; }
+        public string Description { get; set; }
         public string Executable { get; set; }
         public string Arguments { get; set; }
         public int LogDays { get; set; }
@@ -85,7 +85,7 @@ namespace ConsoleAsService
                         ConfigName = "max_user_bot",
                         SystemName = "MaxBotTuyaNarodmonService",
                         DisplayName = "MaxBotTuyaNarodmon Service",
-                        Decription = "dkxce Max Bot (max_user_bot Tuya) Narodmon Sender",
+                        Description = "dkxce Max Bot (max_user_bot Tuya) Narodmon Sender",
                         Executable = "max_user_bot.exe",
                         Arguments = string.Empty,
                         LogDays = 7,
@@ -104,7 +104,7 @@ namespace ConsoleAsService
                 sb.AppendLine($"  ConfigName: {svc.ConfigName}");
                 sb.AppendLine($"  SystemName: {svc.SystemName}");
                 sb.AppendLine($"  DisplayName: {svc.DisplayName}");
-                sb.AppendLine($"  Decription: {svc.Decription}");
+                sb.AppendLine($"  Description: {svc.Description}");
                 sb.AppendLine($"  Executable: {svc.Executable}");
                 sb.AppendLine($"  Arguments: '{svc.Arguments}'");
                 sb.AppendLine($"  LogDays: {svc.LogDays}");
@@ -140,7 +140,7 @@ namespace ConsoleAsService
             sb.AppendLine($"  ConfigName: {svc.ConfigName}");
             sb.AppendLine($"  SystemName: {svc.SystemName}");
             sb.AppendLine($"  DisplayName: {svc.DisplayName}");
-            sb.AppendLine($"  Decription: {svc.Decription}");
+            sb.AppendLine($"  Description: {svc.Description}");
             sb.AppendLine($"  Executable: {svc.Executable}");
             sb.AppendLine($"  Arguments: '{svc.Arguments}'");
             sb.AppendLine($"  LogDays: {svc.LogDays}");
@@ -242,7 +242,7 @@ namespace ConsoleAsService
                             break;
                         case "Decription":
                         case "Description":
-                            currentService.Decription = value;
+                            currentService.Description = value;
                             break;
                         case "Executable":
                             currentService.Executable = value;

@@ -268,6 +268,49 @@ namespace ConsoleAsService
                 return (startSymbol.HasValue ? startSymbol.Value.ToString() : "") + title.PadLeft(leftPadTitle + title.Length, symbol).PadRight(MenuWidth, symbol) + (endSymbol.HasValue ? endSymbol.Value.ToString() : "");
         }
 
+        /// <summary>
+        /// Печатает строку внутри рамки шириной MenuWidth, перенося длинные строки
+        /// на несколько строк, чтобы текст не выходил за правую границу таблицы.
+        /// Ведущий отступ первой строки сохраняется.
+        /// </summary>
+        public void WriteBoxLine(string line, char startSymbol = '│')
+        {
+            int bodyWidth = Math.Max(4, MenuWidth - 2); // внутренняя ширина между рамками
+            if (line.Length <= bodyWidth)
+            {
+                Console.WriteLine(GetLineWidthed(line, ' ', startSymbol, '│', -1));
+                return;
+            }
+
+            // Сохраняем отступ первой строки (ведущие пробелы) отдельно.
+            int indentLen = line.Length - line.TrimStart(' ').Length;
+            string indent = line.Substring(0, indentLen);
+            string rest = line.Substring(indentLen);
+
+            string[] words = rest.Split(' ');
+            string current = "";
+            bool first = true;
+            int capacity = bodyWidth - indent.Length; // первая строка уже содержит отступ
+
+            foreach (string w in words)
+            {
+                string probe = current.Length == 0 ? w : current + " " + w;
+                if (probe.Length <= capacity || current.Length == 0)
+                {
+                    current = probe;
+                }
+                else
+                {
+                    Console.WriteLine(GetLineWidthed((first ? indent + current : current), ' ', startSymbol, '│', -1));
+                    current = w;
+                    first = false;
+                    capacity = bodyWidth;
+                }
+            }
+            if (current.Length > 0)
+                Console.WriteLine(GetLineWidthed((first ? indent + current : current), ' ', startSymbol, '│', -1));
+        }
+
         private void Draw()
         {
             Console.SetCursorPosition(CursorLeft, CursorTop);
@@ -615,7 +658,7 @@ namespace ConsoleAsService
                     ConfigName = ServiceName,
                     SystemName = ServiceName,
                     DisplayName = ServiceName,
-                    Decription = "",
+                    Description = "",
                     Executable = "",
                     Arguments = "",
                     LogDays = 7
@@ -1297,7 +1340,7 @@ namespace ConsoleAsService
             ServiceItem it = CurrentItem;
             if (it != null)
             {
-                this.Description = it.Decription;
+                this.Description = it.Description;
                 this.DisplayName = it.DisplayName;
                 this.ServiceName = it.SystemName;
             }
@@ -1630,7 +1673,7 @@ namespace ConsoleAsService
                             ConfigName = systemName,
                             SystemName = systemName,
                             DisplayName = systemName,
-                            Decription = "",
+                            Description = "",
                             Executable = "",
                             Arguments = "",
                             LogDays = 7
@@ -1664,20 +1707,20 @@ namespace ConsoleAsService
                 ConsoleMenu menu = new ConsoleMenu(item.SystemName, options);
                 // Header: all parameters
                 Console.WriteLine(menu.GetLineWidthed(" dkxce console as service v2 ", '─', '┌', '┐'));
-                Console.WriteLine(menu.GetLineWidthed($"  ConfigName : {item.ConfigName}", ' ', '│', '│', -1));
-                Console.WriteLine(menu.GetLineWidthed($"  SystemName : {item.SystemName}", ' ', '│', '│', -1));                
-                Console.WriteLine(menu.GetLineWidthed($"  DisplayName: {item.DisplayName}", ' ', '│', '│', -1));
-                Console.WriteLine(menu.GetLineWidthed($"  Description: {item.Decription}", ' ', '│', '│', -1));
-                Console.WriteLine(menu.GetLineWidthed($"  Executable : {item.Executable}", ' ', '│', '│', -1));
-                Console.WriteLine(menu.GetLineWidthed($"  Arguments  : {item.Arguments}", ' ', '│', '│', -1));
-                Console.WriteLine(menu.GetLineWidthed($"  LogDays    : {item.LogDays}", ' ', '│', '│', -1));
-                Console.WriteLine(menu.GetLineWidthed($"  RedirectStdIO: {(item.RedirectStdIO ? "true" : "false")}", ' ', '│', '│', -1));
-                Console.WriteLine(menu.GetLineWidthed($"  StopWaitMs : {item.StopWaitMs}", ' ', '│', '│', -1));
-                Console.WriteLine(menu.GetLineWidthed($"  StopKillTree: {(item.StopKillTree ? "true" : "false")}", ' ', '│', '│', -1));
-                Console.WriteLine(menu.GetLineWidthed($"  StopMethod : {item.StopMethod} = {StopSignals.DescribeMethods(item.StopMethod)}", ' ', '│', '│', -1));
-                Console.WriteLine(menu.GetLineWidthed($"  RestartDelayMs: {item.RestartDelayMs}", ' ', '│', '│', -1));
-                Console.WriteLine(menu.GetLineWidthed($"  RestartMaxTries: {(item.RestartMaxTries == int.MaxValue ? "unlimited" : item.RestartMaxTries.ToString())}", ' ', '│', '│', -1));
-                Console.WriteLine(menu.GetLineWidthed($"  EnvFile    : {item.EnvFile}", ' ', '│', '│', -1));
+                menu.WriteBoxLine($"  ConfigName : {item.ConfigName}");
+                menu.WriteBoxLine($"  SystemName : {item.SystemName}");
+                menu.WriteBoxLine($"  DisplayName: {item.DisplayName}");
+                menu.WriteBoxLine($"  Description: {item.Description}");
+                menu.WriteBoxLine($"  Executable : {item.Executable}");
+                menu.WriteBoxLine($"  Arguments  : {item.Arguments}");
+                menu.WriteBoxLine($"  LogDays    : {item.LogDays}");
+                menu.WriteBoxLine($"  RedirectStdIO: {(item.RedirectStdIO ? "true" : "false")}");
+                menu.WriteBoxLine($"  StopWaitMs : {item.StopWaitMs}");
+                menu.WriteBoxLine($"  StopKillTree: {(item.StopKillTree ? "true" : "false")}");
+                menu.WriteBoxLine($"  StopMethod : {item.StopMethod} = {StopSignals.DescribeMethods(item.StopMethod)}");
+                menu.WriteBoxLine($"  RestartDelayMs: {item.RestartDelayMs}");
+                menu.WriteBoxLine($"  RestartMaxTries: {(item.RestartMaxTries == int.MaxValue ? "unlimited" : item.RestartMaxTries.ToString())}");
+                menu.WriteBoxLine($"  EnvFile    : {item.EnvFile}");
                 Console.WriteLine(menu.GetLineWidthed("", '─', '└', '┘'));
 
                 int res = menu.Show(0, Console.CursorTop);

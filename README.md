@@ -114,7 +114,7 @@ ConsoleAsService/
 | `ConfigName` | string | — | имя/псевдоним конфига |
 | `SystemName` | string | — | системное имя службы Windows |
 | `DisplayName` | string | — | отображаемое имя службы |
-| `Decription` | string | — | описание службы (опечатка сохранена; читается и `Description`) |
+| `Description` | string | — | описание службы |
 | `Executable` | string | — | exe для запуска (путь или имя в папке службы/хоста) |
 | `Arguments` | string | — | аргументы командной строки для exe |
 | `LogDays` | int | `7` | срок хранения логов, дней (0/отсутствие → 7) |
@@ -134,7 +134,7 @@ max_user_bot:
   ConfigName: Main
   SystemName: MaxBotTuyaNarodmonService
   DisplayName: MaxBotTuyaNarodmon Service
-  Decription: dkxce Max Bot (max_user_bot Tuya) Narodmon Sender
+  Description: dkxce Max Bot (max_user_bot Tuya) Narodmon Sender
   Executable: max_user_bot.exe
   Arguments: ''
   LogDays: 7
