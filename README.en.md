@@ -108,7 +108,7 @@ Valid YAML:
 | `ConfigName` | string | — | config |
 | `SystemName` | string | — | Windows service name |
 | `DisplayName` | string | — | servicename |
-| `Decription` | string | — | description of the service (typo saved; read and`Description`) |
+| `Description` | string | — | description |
 | `Executable` | string | — | Exe to run (path or name in the service/host folder) |
 | `Arguments` | string | — | command line arguments for exe |
 | `LogDays` | int | `7` | Storage period of logs, days (0/absence → 7) |
@@ -128,7 +128,7 @@ max_user_bot:
   ConfigName: Main
   SystemName: MaxBotTuyaNarodmonService
   DisplayName: MaxBotTuyaNarodmon Service
-  Decription: dkxce Max Bot (max_user_bot Tuya) Narodmon Sender
+  Description: dkxce Max Bot (max_user_bot Tuya) Narodmon Sender
   Executable: max_user_bot.exe
   Arguments: ''
   LogDays: 7
