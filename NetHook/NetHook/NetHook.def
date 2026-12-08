@@ -1,0 +1,8 @@
+﻿EXPORTS
+    NH_ReloadConfig
+    NH_IsEnabled
+    NH_SetEnabled
+    NH_GetProxyPort
+    NH_Init
+    NH_SetConfig
+    NH_GetConfig

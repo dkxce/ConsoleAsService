@@ -1,0 +1,40 @@
+[16:16:02] UDP echo on 127.0.0.1:9999
+[16:16:02] SOCKS5 listening on 127.0.0.1:1080
+[16:16:30] CONNECT 185.245.187.136:443 (ip)
+[16:16:30] fwd c2u 517 bytes
+[16:16:31] fwd u2c 99 bytes
+[16:16:31] CONNECT 31.207.76.53:14580 (ip)
+[16:16:31] fwd c2u 46 bytes
+[16:16:31] fwd u2c 24 bytes
+[16:16:32] CONNECT 31.207.76.53:14580 (ip)
+[16:16:32] fwd c2u 46 bytes
+[16:16:32] fwd u2c 24 bytes
+[16:16:33] CONNECT 31.207.76.53:14580 (ip)
+[16:16:33] fwd c2u 46 bytes
+[16:16:33] fwd u2c 24 bytes
+[16:16:34] CONNECT 31.207.76.53:14580 (ip)
+[16:16:34] fwd c2u 46 bytes
+[16:16:34] fwd u2c 24 bytes
+[16:16:35] CONNECT 31.207.76.53:14580 (ip)
+[16:16:35] fwd c2u 46 bytes
+[16:16:35] fwd u2c 24 bytes
+[16:16:36] CONNECT 31.207.76.53:14580 (ip)
+[16:16:36] fwd c2u 46 bytes
+[16:16:36] fwd u2c 24 bytes
+[16:16:37] CONNECT 31.207.76.53:14580 (ip)
+[16:16:37] fwd c2u 46 bytes
+[16:16:37] fwd u2c 24 bytes
+[16:16:39] CONNECT 31.207.76.53:14580 (ip)
+[16:16:39] fwd c2u 46 bytes
+[16:16:39] fwd u2c 24 bytes
+[16:16:41] CONNECT 31.207.76.53:14580 (ip)
+[16:16:41] fwd c2u 46 bytes
+[16:16:41] fwd u2c 24 bytes
+[16:16:43] CONNECT 31.207.76.53:14580 (ip)
+[16:16:43] fwd c2u 46 bytes
+[16:16:43] fwd u2c 24 bytes
+[16:18:24] CONNECT 52.203.17.204:443 (ip)
+[16:18:34] upstream fail: timed out
+[16:18:50] CONNECT 18.204.246.81:443 (ip)
+[16:18:50] fwd c2u 517 bytes
+[16:18:51] fwd u2c 2880 bytes

@@ -1,0 +1,10 @@
+C:\Users\dkxce\source\repos3\max-user-bot\NetHook\NetHook\NetHook.c;C:\Users\dkxce\source\repos3\max-user-bot\NetHook\obj\x64\Release\NetHook\NetHook.obj
+C:\Users\dkxce\source\repos3\max-user-bot\NetHook\NetHook\hooks.c;C:\Users\dkxce\source\repos3\max-user-bot\NetHook\obj\x64\Release\NetHook\hooks.obj
+C:\Users\dkxce\source\repos3\max-user-bot\NetHook\NetHook\dllmain.c;C:\Users\dkxce\source\repos3\max-user-bot\NetHook\obj\x64\Release\NetHook\dllmain.obj
+C:\Users\dkxce\source\repos3\max-user-bot\NetHook\NetHook\exports.c;C:\Users\dkxce\source\repos3\max-user-bot\NetHook\obj\x64\Release\NetHook\exports.obj
+C:\Users\dkxce\source\repos3\max-user-bot\NetHook\NetHook\tls.c;C:\Users\dkxce\source\repos3\max-user-bot\NetHook\obj\x64\Release\NetHook\tls.obj
+C:\Users\dkxce\source\repos3\max-user-bot\NetHook\third_party\minhook\src\buffer.c;C:\Users\dkxce\source\repos3\max-user-bot\NetHook\obj\x64\Release\NetHook\buffer.obj
+C:\Users\dkxce\source\repos3\max-user-bot\NetHook\third_party\minhook\src\hook.c;C:\Users\dkxce\source\repos3\max-user-bot\NetHook\obj\x64\Release\NetHook\hook.obj
+C:\Users\dkxce\source\repos3\max-user-bot\NetHook\third_party\minhook\src\trampoline.c;C:\Users\dkxce\source\repos3\max-user-bot\NetHook\obj\x64\Release\NetHook\trampoline.obj
+C:\Users\dkxce\source\repos3\max-user-bot\NetHook\third_party\minhook\src\hde\hde32.c;C:\Users\dkxce\source\repos3\max-user-bot\NetHook\obj\x64\Release\NetHook\hde32.obj
+C:\Users\dkxce\source\repos3\max-user-bot\NetHook\third_party\minhook\src\hde\hde64.c;C:\Users\dkxce\source\repos3\max-user-bot\NetHook\obj\x64\Release\NetHook\hde64.obj
