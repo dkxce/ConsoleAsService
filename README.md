@@ -1,5 +1,8 @@
 # ConsoleAsService
 
+[RU](README.md) | [EN](README.en.md)          
+[EXTENDED VERSION 1.2.0.0](https://github.com/dkxce/ConsoleAsService/tree/main/ConsoleAsService)         
+
 Windows-служба-обёртка (.NET Framework 4.8.1, C#) — развитие идеи
 `MaxBotTuyaNarodmonService`, но управляемая через YAML-конфигурации и
 устанавливающая **несколько** разных служб из одного exe.
