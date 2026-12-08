@@ -1581,7 +1581,17 @@ namespace ConsoleAsService
                         if (cfg != null)
                         {
                             Console.WriteLine($"Loaded file: {picked} (services: {cfg.Services.Count})");
-                            ShowConfigServicesMenu(picked, cfg);
+                            if (cfg.Services.Count == 1)
+                            {
+                                // Единственный сервис — сразу его меню.
+                                var only = new List<KeyValuePair<string, ServiceItem>>(cfg.Services)[0];
+                                ServiceMenu(only.Value);
+                                if (ReturnToMainMenu) return;
+                            }
+                            else
+                            {
+                                ShowConfigServicesMenu(picked, cfg);
+                            }
                         }
                         else
                         {
@@ -1594,7 +1604,19 @@ namespace ConsoleAsService
                     string f = files[res];
                     SvcConfig cfg = r.ReadFromFile(f);
                     if (cfg != null)
-                        ShowConfigServicesMenu(f, cfg);
+                    {
+                        if (cfg.Services.Count == 1)
+                        {
+                            // Единственный сервис — сразу его меню.
+                            var only = new List<KeyValuePair<string, ServiceItem>>(cfg.Services)[0];
+                            ServiceMenu(only.Value);
+                            if (ReturnToMainMenu) return;
+                        }
+                        else
+                        {
+                            ShowConfigServicesMenu(f, cfg);
+                        }
+                    }
                     else
                         Console.WriteLine($"File {f} is not a valid ConsoleAsService v1 config");
                 }
