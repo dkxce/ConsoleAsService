@@ -1,5 +1,7 @@
 # NetHook
 
+[RU](README.md) | [EN](README.en.md)          
+
 DLL, которая перехватывает Winsock в чужом процессе и гонит TCP/UDP через прокси (SOCKS5 или HTTP CONNECT), включая HTTPS-прокси.
 
 Перехват — инлайн-хуки MinHook по адресам `ws2_32.dll` и `wship6.dll`; отдельный (не системный) прокси-сокет `ps`, все операции `send/recv/select/...` над `s` перенаправляются на `ps`.
