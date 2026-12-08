@@ -6,8 +6,8 @@ on:
       - main
     paths:
       - 'README.md'  
-      - 'ConsoleAsService\README.md'
-      - 'NetHook\README.md'
+      - 'ConsoleAsService/README.md'
+      - 'NetHook/README.md'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,6 @@ jobs:
         with:
           translate_paths: |
             README.md
-            ConsoleAsService\README.md
-            NetHook\README.md
+            ConsoleAsService/README.md
+            NetHook/README.md
           convert_skip: '**'
