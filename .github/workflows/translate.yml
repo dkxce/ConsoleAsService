@@ -1,0 +1,28 @@
+name: Auto Translate Markdown
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'README.md'  
+      - 'ConsoleAsService\README.md'
+      - 'NetHook\README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Translator
+        uses: dkxce/md-auto-translator@main
+        with:
+          translate_paths: |
+            README.md
+            ConsoleAsService\README.md
+            NetHook\README.md
+          convert_skip: '**'
